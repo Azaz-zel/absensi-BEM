@@ -27,3 +27,12 @@ export const PHOTO_RETENTION_MONTHS = 12;
 export const MAX_PHOTO_BYTES = 8 * 1024 * 1024;
 
 export const PHOTO_BUCKET = "bukti-piket";
+
+/** Ministries ranked in the admin "Paling aktif" card (exact names in `ministries`). */
+export const RANKED_MINISTRIES = [
+  "Kementerian Dalam Negeri",
+  "Kementerian Luar Negeri",
+  "Kementerian Komunikasi dan Informasi",
+  "Kementerian Pemberdayaan Sumber Daya Mahasiswa",
+  "Kementerian Pemberdayaan Masyarakat dan Lingkungan",
+];

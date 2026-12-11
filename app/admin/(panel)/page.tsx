@@ -5,6 +5,7 @@ import { AutoRefresh } from "@/components/admin/auto-refresh";
 import { FilterBar } from "@/components/admin/filter-bar";
 import { DailyChart } from "@/components/admin/daily-chart";
 import { SessionTable } from "@/components/admin/session-table";
+import { RANKED_MINISTRIES } from "@/lib/env";
 import { loadDashboard, loadPendingSubmissions } from "@/lib/admin-data";
 import {
   addDays,
@@ -48,7 +49,11 @@ export default async function DashboardPage({
     ? data.totalAttendance / data.totalSessions
     : 0;
 
-  const maxPerson = Math.max(1, ...data.topPeople.map((p) => p.count));
+  // Only people from RANKED_MINISTRIES are ranked in "Paling aktif".
+  const topPeople = data.topPeople
+    .filter((p) => p.ministry && RANKED_MINISTRIES.includes(p.ministry))
+    .slice(0, 8);
+  const maxPerson = Math.max(1, ...topPeople.map((p) => p.count));
   const maxMinistry = Math.max(1, ...data.topMinistries.map((m) => m.count));
 
   return (
@@ -165,11 +170,11 @@ export default async function DashboardPage({
           <Card>
             <CardHeader
               title="Paling aktif"
-              description={`Top ${Math.min(8, data.topPeople.length)} · ${days} hari`}
+              description={`Top ${topPeople.length} · ${days} hari`}
             />
-            {data.topPeople.length ? (
+            {topPeople.length ? (
               <ol className="divide-y divide-line">
-                {data.topPeople.slice(0, 8).map((person, index) => (
+                {topPeople.map((person, index) => (
                   <li
                     key={person.person_id}
                     className="flex items-center gap-3 px-4 py-2.5"
